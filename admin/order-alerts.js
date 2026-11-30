@@ -198,8 +198,8 @@
       const cfgRes = await api('/admin/push/config');
       const cfg = cfgRes.ok ? await cfgRes.json() : null;
       if (!cfg || !cfg.enabled || !cfg.publicKey) return 'server-off';
-      const reg = await navigator.serviceWorker.register('/sw.js');
-      await navigator.serviceWorker.ready;
+      // Own alert channel for the dashboard (public/push-channel.js), so the same phone can also be a driver.
+      const reg = await window.EkoyiniPushChannel.register('admin');
       const want = keyBytes(cfg.publicKey);
       let sub = await reg.pushManager.getSubscription();
       // A subscription made with a different server key can never receive: start over.
@@ -209,6 +209,7 @@
       }
       if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want });
       const saved = await api('/admin/push/subscribe', { method: 'POST', body: JSON.stringify(sub.toJSON()) });
+      if (saved.ok) await window.EkoyiniPushChannel.retireShared((endpoint) => api('/admin/push/unsubscribe', { method: 'POST', body: JSON.stringify({ endpoint }) }));
       return saved.ok ? 'on' : 'error';
     } catch {
       return 'error';
@@ -255,7 +256,7 @@
     pushState = '';
     renderSwitch();
     try {
-      const reg = pushSupported() ? await navigator.serviceWorker.getRegistration() : null;
+      const reg = pushSupported() ? await window.EkoyiniPushChannel.current('admin') : null;
       const sub = reg ? await reg.pushManager.getSubscription() : null;
       if (sub) {
         await window.adminFetch('/admin/push/unsubscribe', { method: 'POST', body: JSON.stringify({ endpoint: sub.endpoint }) });

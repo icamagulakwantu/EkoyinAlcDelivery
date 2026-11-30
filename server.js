@@ -113,6 +113,7 @@ const {
 } = require("./payments.js");
 const { applyVenue, findVenue } = require("./lib/venues.js");
 const { parseOrderPayment, settleOrderPayment, isPayable: isOrderPayable } = require("./lib/order-payment.js");
+const { sourceFromRequest, isCode: isLinkCode } = require("./lib/link-sources.js");
 const { sendOutForDeliveryEmail, sendOrderConfirmationEmail, sendDeliveryReceiptEmail, sendAdminOrderAlertEmail, sendPaymentFailureAlertEmail, sendPaymentConfirmedEmail } = require("./emails.js");
 
 // Basic browser security headers. A Content-Security-Policy is deliberately
@@ -652,7 +653,7 @@ function generateOrderCode() {
   return code;
 }
 
-async function createOrderTransaction({ userId, address, customerName, customerPhone, customerEmail, paymentMethod, promoCode, status, priced, codFlagged, codFlagReason, location }) {
+async function createOrderTransaction({ userId, address, customerName, customerPhone, customerEmail, paymentMethod, promoCode, status, priced, codFlagged, codFlagReason, location, source }) {
   const { orderItems, stockNeeded, subtotal, quote, safetySealFee = 0, bottleDepositFee = 0 } = priced;
   const { landmark, deliveryLat, deliveryLng } = parseDeliveryLocation(location || {});
 
@@ -727,6 +728,8 @@ async function createOrderTransaction({ userId, address, customerName, customerP
             paidAt: status === "PENDING" ? new Date() : null,
             codFlagged: !!codFlagged,
             codFlagReason: codFlagReason || null,
+            // Which tracking link brought this customer (lib/link-sources.js, founder 30 Nov 2026).
+            source: isLinkCode(source) ? source : null,
             items: { create: orderItems },
           },
           include: { items: true },
@@ -798,6 +801,7 @@ app.post("/order", writeLimiter, requireUser, async (req, res) => {
       priced,
       codFlagged,
       codFlagReason,
+      source: sourceFromRequest(req),
       location: { landmark, deliveryLat, deliveryLng },
       // EFT waits for an admin to confirm the transfer; COD goes straight to packing.
       status: paymentMethod === "eft" ? "PAYMENT_PENDING" : "PENDING",
@@ -923,7 +927,7 @@ app.post("/order/checkout-session", writeLimiter, requireUser, async (req, res) 
         userId: req.user.id,
         yocoCheckoutId: `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         amountCents,
-        payload: JSON.stringify({ address, items, customerName, customerPhone, promoCode: promoCode || null, customerEmail: req.user.email, priorityFee: priced.quote.priorityFee, safetySeal: priced.safetySealFee > 0, crate: crate !== false, ...location }),
+        payload: JSON.stringify({ address, items, customerName, customerPhone, promoCode: promoCode || null, customerEmail: req.user.email, priorityFee: priced.quote.priorityFee, safetySeal: priced.safetySealFee > 0, crate: crate !== false, source: sourceFromRequest(req), ...location }),
       },
     });
 
@@ -1118,6 +1122,7 @@ async function completePaidCheckout(pending, via) {
       status: "PENDING",
       priced,
       location: { landmark: payload.landmark, deliveryLat: payload.deliveryLat, deliveryLng: payload.deliveryLng },
+      source: payload.source,
     });
 
     await prisma.pendingCheckout.update({
@@ -1878,10 +1883,10 @@ app.get("/admin/export/orders.csv", requireAdmin, requireSuperAdmin, async (req,
     });
     const rows = orders.map((o) => [o.code, o.createdAt.toISOString(), o.status, o.paymentMethod, o.total.toFixed(2),
       o.items.map((i) => `${i.name} x${i.quantity}`).join("; "), areaOf(o.address), o.tavern?.name || "", o.driverName || "",
-      o.deliveryFee ?? "", o.surgeFee ?? "", o.priorityFee ?? "", o.serviceFee ?? "", o.safetySealFee ?? "", o.bottleDepositFee ?? "", o.promoCode || "", o.rating ?? ""]);
+      o.deliveryFee ?? "", o.surgeFee ?? "", o.priorityFee ?? "", o.serviceFee ?? "", o.safetySealFee ?? "", o.bottleDepositFee ?? "", o.promoCode || "", o.rating ?? "", o.source || ""]);
     await logAdminAction(req, "EXPORT_ORDERS", null, `${rows.length} orders, last ${days} days`);
     sendCsv(res, `ekoyini-orders-${days}d-${new Date().toISOString().slice(0, 10)}.csv`,
-      ["Code", "Placed (UTC)", "Status", "Payment", "Total (R)", "Items", "Area", "Tavern", "Driver", "Delivery fee", "Surge fee", "Priority fee", "Care & Handling", "Safety seal", "Bottles & crates", "Promo", "Rating"], rows);
+      ["Code", "Placed (UTC)", "Status", "Payment", "Total (R)", "Items", "Area", "Tavern", "Driver", "Delivery fee", "Surge fee", "Priority fee", "Care & Handling", "Safety seal", "Bottles & crates", "Promo", "Rating", "Came from (link)"], rows);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Failed to export" });

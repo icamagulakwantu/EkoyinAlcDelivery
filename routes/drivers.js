@@ -11,6 +11,7 @@ const D = require("../lib/driver-app.js");
 const { buildReceipt } = require("../public/receipt.js");
 const { isPushEndpoint, isConfigured, DRIVER_KEY_PREFIX } = require("../lib/push.js");
 const { loadBlocked } = require("../lib/tavern-portal.js");
+const { findRoutingTaverns } = require("../lib/live-taverns.js");
 
 const MAX_DEVICES_PER_DRIVER = 5;
 const short = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -134,7 +135,7 @@ module.exports = function mountDrivers(app, { prisma, requireAdmin, writeLimiter
           where: { driverPhone: d.phone, status: "DELIVERED", deliveredAt: { gte: weekAgo } },
           select: { code: true, total: true, paymentMethod: true, deliveryFee: true, surgeFee: true, priorityFee: true, deliveredAt: true },
         }),
-        prisma.tavern.findMany({ select: { id: true, name: true, area: true, latitude: true, longitude: true } }),
+        findRoutingTaverns(prisma),
         loadBlocked(prisma),
         prisma.order.findMany({ where: { driverPhone: d.phone, status: "DELIVERED", rating: { not: null } }, select: { rating: true }, orderBy: { deliveredAt: "desc" }, take: 200 }),
       ]);
@@ -160,7 +161,7 @@ module.exports = function mountDrivers(app, { prisma, requireAdmin, writeLimiter
       if (!order || !D.isOnBoard(order)) return res.status(409).json({ error: "Someone else already took this job." });
       const active = await prisma.order.count({ where: { driverPhone: d.phone, status: { in: ["PENDING", "DISPATCHED"] } } });
       if (active >= D.MAX_ACTIVE_JOBS) return res.status(400).json({ error: `You already have ${D.MAX_ACTIVE_JOBS} jobs. Finish one first.` });
-      const taverns = await prisma.tavern.findMany({ select: { id: true, name: true, area: true, latitude: true, longitude: true } });
+      const taverns = await findRoutingTaverns(prisma);
       const tavern = D.nearestTavern(order, taverns, await loadBlocked(prisma));
       if (!tavern) return res.status(400).json({ error: "Dispatch needs to pick the tavern for this one. Please ask them." });
       const driverShareToken = crypto.randomBytes(16).toString("hex");

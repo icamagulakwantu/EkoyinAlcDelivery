@@ -321,3 +321,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; background: #25d366; color: #fff !important; font-weight: 800; font-size: 15px; text-decoration: none !important; box-shadow: 0 8px 18px -10px rgba(18, 140, 126, 0.9); }
 .wa-btn:hover, .wa-btn:focus-visible { background: #1ebe5a; }
 .wa-btn svg { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
+
+/* Tracking links in the Reports tab (30 Nov 2026) */
+.rep-links { margin-top: 14px; }
+.rep-links h4 { font-size: 13px; margin: 14px 0 6px; opacity: .8; }
+.rep-table-wrap { overflow-x: auto; }
+.rep-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rep-table th, .rep-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.rep-table td:first-child { white-space: normal; min-width: 160px; }
+.rep-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px dashed var(--border); }
+.rep-link-main { display: flex; flex-direction: column; min-width: 0; }
+.rep-link-main span { font-size: 12.5px; opacity: .7; word-break: break-all; }
+.rep-link-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.rep-link-actions .secondary-btn { width: auto; min-height: 36px; display: inline-flex; align-items: center; text-decoration: none; font-size: 12.5px; padding: 6px 12px; }
+

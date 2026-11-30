@@ -397,8 +397,13 @@ async function openAssignModal(orderCode) {
     try {
         const res = await adminFetch('/admin/taverns');
         taverns = await res.json();
+        // Signed partners first (they have a WhatsApp number); the rest only by hand (founder, 30 Nov 2026).
+        const opt = t => `<option value="${esc(t.id)}">${esc(t.name)} (${esc(t.area)})</option>`;
+        const signed = taverns.filter(t => String(t.phone || '').trim());
+        const notSigned = taverns.filter(t => !String(t.phone || '').trim());
         select.innerHTML = '<option value="">-- Choose Tavern --</option>' +
-            taverns.map(t => `<option value="${esc(t.id)}">${esc(t.name)} (${esc(t.area)})</option>`).join('');
+            (signed.length ? `<optgroup label="Partner taverns (signed)">${signed.map(opt).join('')}</optgroup>` : '') +
+            (notSigned.length ? `<optgroup label="Not signed yet (no WhatsApp number)">${notSigned.map(opt).join('')}</optgroup>` : '');
     } catch (err) {
         console.error(err);
         select.innerHTML = '<option value="">Failed to load taverns</option>';

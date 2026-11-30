@@ -350,6 +350,11 @@ model Order {
   // chooses to hide from their own view.
   hiddenByCustomer Boolean @default(false)
 
+  // Which tracking link brought this customer (founder, 30 Nov 2026), e.g.
+  // "fb", "flyer", "poster-kwasiba". From the eko_src cookie set by /go/<code>
+  // (lib/link-sources.js). Empty for orders with no link.
+  source        String?
+
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 
@@ -472,4 +477,16 @@ model StaffProfile {
   verifiedBy        String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
+}
+
+// Tracking links (founder approved 30 Nov 2026): visits per link per SA day.
+// No names, numbers, IPs or locations: only "flyer: 42 visits on 2026-12-05".
+model LinkVisit {
+  id        String   @id @default(cuid())
+  source    String
+  day       String // YYYY-MM-DD, South African time
+  visits    Int      @default(0)
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([source, day])
 }

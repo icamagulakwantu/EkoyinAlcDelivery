@@ -7,6 +7,7 @@ const D = require("../lib/driver-app.js");
 const T = require("../lib/tavern-portal.js");
 const { saDay } = require("../lib/payouts.js");
 const { isPushEndpoint, isConfigured, TAVERN_KEY_PREFIX } = require("../lib/push.js");
+const { findRoutingTaverns } = require("../lib/live-taverns.js");
 
 const short = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 const DAY_MS = 86400000;
@@ -133,7 +134,7 @@ module.exports = function mountTavernPortal(app, { prisma, requireAdmin, writeLi
           where: { status: "PENDING", driverPhone: null, driverName: null, tavernId: null },
           include: { items: { select: { name: true, quantity: true, skuId: true } } }, orderBy: { createdAt: "asc" }, take: 30,
         }),
-        prisma.tavern.findMany({ select: { id: true, name: true, area: true, latitude: true, longitude: true } }),
+        findRoutingTaverns(prisma),
         T.loadBlocked(prisma),
         prisma.tavernSoldOut.count({ where: { tavernId: me.id } }),
       ]);

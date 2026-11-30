@@ -47,7 +47,7 @@ function tavernCard(t) {
         <div class="activity-row">
             <div class="activity-row-top">
                 <span class="activity-action">${esc(t.name)} · ${esc(t.area)}</span>
-                <span class="activity-time">${t.phone ? esc(t.phone) : 'no number'} · ${hasLocation ? 'location saved' : 'no location'}</span>
+                <span class="activity-time">${t.phone ? esc(t.phone) : 'no number'} · ${hasLocation ? 'location saved' : 'no location'} · ${t.phone && hasLocation ? '<b style="color:#1f7a4d">taking orders</b>' : 'not taking orders'}</span>
             </div>
             ${edit ? `
             <div class="admin-add-row">
@@ -80,6 +80,7 @@ function renderTaverns() {
     const pin = tavernsPinBox;
     const withLocation = tavernsList.filter((t) => t.latitude != null && t.longitude != null).length;
     const onPortal = tavernsList.filter((t) => t.access && t.access.active).length;
+    const signed = tavernsList.filter((t) => String(t.phone || '').trim() && t.latitude != null && t.longitude != null).length;
     body.innerHTML = `
         ${pin ? `
         <div class="po-card" style="border:2px solid #1f7a4d;border-radius:16px;padding:14px;margin-bottom:14px;">
@@ -89,7 +90,7 @@ function renderTaverns() {
             <a class="wa-btn" href="${esc(tavernsInviteLink(pin))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Send PIN on WhatsApp</a>
         </div>` : ''}
         <div class="activity-row">
-            <div class="activity-detail"><strong>${tavernsList.length}</strong> taverns · <strong>${withLocation}</strong> with a location · <strong>${onPortal}</strong> on the portal. Orders go to the nearest tavern with a location; delivery distance is measured from it. Taverns sign in at <b>${esc(tavernsPortalUrl())}</b> with their WhatsApp number and a PIN.</div>
+            <div class="activity-detail"><strong>${tavernsList.length}</strong> taverns · <strong>${withLocation}</strong> with a location · <strong>${onPortal}</strong> on the portal · <strong>${signed}</strong> taking orders. Orders go to the nearest <b>signed</b> tavern: one with a WhatsApp number and a location. Delivery distance is measured from it. A tavern without a number gets no jobs (you can still pick it by hand when assigning). Taverns sign in at <b>${esc(tavernsPortalUrl())}</b> with their WhatsApp number and a PIN.</div>
         </div>
         ${isSuperAdmin() ? `
         <div class="activity-row">

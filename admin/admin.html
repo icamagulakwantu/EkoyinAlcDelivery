@@ -10,7 +10,7 @@
   <link rel="manifest" href="/admin/manifest.json">
   <meta name="apple-mobile-web-app-title" content="Ekoyini Admin">
   <title>Ekoyini Admin - Dispatch Dashboard</title>
-  <link rel="stylesheet" href="admin.css?v=20261123b">
+  <link rel="stylesheet" href="admin.css?v=20261130">
 </head>
 <body>
 
@@ -198,16 +198,17 @@
   <script src="/auth.js"></script>
   <script src="/contact-links.js"></script>
   <script src="/receipt.js"></script>
-  <script src="order-alerts.js?v=20261119"></script>
-  <script src="admin-api.js?v=20261123"></script>
+  <script src="/push-channel.js?v=20261130"></script>
+  <script src="order-alerts.js?v=20261130"></script>
+  <script src="admin-api.js?v=20261130"></script>
   <script src="driver-reports.js"></script>
   <script src="delivery-settings.js?v=20261123"></script>
-  <script src="reports.js"></script>
+  <script src="reports.js?v=20261130"></script>
   <script src="payouts.js?v=20261111b"></script>
   <script src="drivers.js?v=20261123b"></script>
-  <script src="taverns.js?v=20261123b"></script>
+  <script src="taverns.js?v=20261130"></script>
   <script src="staff.js?v=20261122a"></script>
   <script src="dispatch-alerts.js?v=20261118"></script>
-  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/admin/' }).catch(() => {});</script>
 </body>
 </html>

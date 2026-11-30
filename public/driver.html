@@ -120,6 +120,7 @@
 
   <script src="/contact-links.js"></script>
   <script src="/receipt.js"></script>
+  <script src="/push-channel.js"></script>
   <script>
   (function () {
     const KEY = 'ekoyini_driver_token';
@@ -289,8 +290,7 @@
       try {
         const cfg = await api('/api/driver/push/config');
         if (!cfg.ok || !cfg.body.enabled || !cfg.body.publicKey) return 'server-off';
-        const reg = await navigator.serviceWorker.register('/sw.js');
-        await navigator.serviceWorker.ready;
+        const reg = await window.EkoyiniPushChannel.register('driver'); // own alert channel (push-channel.js)
         const want = keyBytes(cfg.body.publicKey);
         let sub = await reg.pushManager.getSubscription();
         if (sub && sub.options && sub.options.applicationServerKey) {
@@ -300,13 +300,16 @@
         if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want });
         const saved = await api('/api/driver/push/subscribe', { method: 'POST', body: JSON.stringify(sub.toJSON()) });
         if (saved.status === 409) { alertNote = saved.body.error || ''; return 'conflict'; }
-        if (saved.ok) localStorage.setItem('ekoyini_driver_alerts', '1');
+        if (saved.ok) {
+          localStorage.setItem('ekoyini_driver_alerts', '1');
+          await window.EkoyiniPushChannel.retireShared((endpoint) => api('/api/driver/push/unsubscribe', { method: 'POST', body: JSON.stringify({ endpoint }) }));
+        }
         return saved.ok ? 'on' : 'error';
       } catch (_) { return 'error'; }
     }
     async function disablePush() {
       try {
-        const reg = await navigator.serviceWorker.getRegistration();
+        const reg = await window.EkoyiniPushChannel.current('driver');
         const sub = reg && await reg.pushManager.getSubscription();
         if (sub) { await api('/api/driver/push/unsubscribe', { method: 'POST', body: JSON.stringify({ endpoint: sub.endpoint }) }); await sub.unsubscribe(); }
       } catch (_) {}
@@ -355,7 +358,7 @@
 
     token = localStorage.getItem(KEY);
     if (token) start(); else showLogin();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: window.EkoyiniPushChannel.SCOPES.driver }).catch(() => {});
   })();
   </script>
 </body>

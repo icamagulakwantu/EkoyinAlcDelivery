@@ -13,4 +13,5 @@ module.exports = function mountRoutes(app, deps) {
   require("./receipt.js")(app, deps);
   require("./tavern-details.js")(app, deps);
   require("./customer-push.js")(app, deps);
+  require("./links.js")(app, deps);
 };
