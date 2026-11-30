@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 30 Nov 2026 (night): "How it works" series for WhatsApp Status and social posts (founder)
+- `marketing/how-it-works/build.js` builds a cover + 5 steps (Get the app; Pick your drinks; Pay safely; We pack it, you track it; Show ID, share your PIN) in the Ekoyini brand (logo green #2f6c4b, logo orange #f4682a, cream, Fraunces + Space Grotesk from `marketing/fonts/`, OFL). Two sizes: `story/` 1080x1920 (WhatsApp Status, TikTok, Instagram/Facebook stories) and `feed/` 1080x1350 (Facebook/Instagram posts; also zipped). Every image carries www.ekoyini.co.za and "Not for sale to persons under the age of 18. Drink responsibly."; no people, no discounts (alcohol ad codes, TikTok rules). Run `node marketing/how-it-works/build.js` after changing any wording.
+
 ### 30 Nov 2026 (evening): no dispatcher order bonus while Ekoyini is new (founder)
 - Removed the R5 per-order dispatcher bonus from the onboarding pack (it was a proposal; nobody had signed). Dispatchers are paid R32 an hour only. Changed: Team Proposal pay table and monthly costs (`Ekoyini-1-...`), Dispatcher Agreement clause 4.1 and 4.2 (`Ekoyini-7-...`). Source `onboarding-pack/build.js` (`PAY.perOrder` removed); all 8 PDFs rebuilt.
 
