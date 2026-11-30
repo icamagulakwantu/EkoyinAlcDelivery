@@ -6,7 +6,7 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#faf6ee">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -100,11 +100,11 @@
 
   <main class="page hx" id="main">
     <h1 class="sr-only">Alcohol and drinks delivery in Gqeberha townships — Ekoyini</h1>
-    <!-- INSTALL APP (only when the browser says it's installable) -->
+    <!-- INSTALL APP (Android: the browser's install prompt; iPhone: the steps). See install-app.js -->
     <div class="install-strip" id="installStrip">
-      <img src="images/brand/ekoyini-icon.png" alt="">
-      <div class="is-text"><strong>Get the Ekoyini app</strong>Add it to your home screen — faster, and easy on data.</div>
-      <button class="is-btn" id="installBtn" type="button">Install</button>
+      <img src="images/brand/app-icon-192.png" alt="">
+      <div class="is-text"><strong>Get the Ekoyini app</strong>Free, on your home screen, light on data.</div>
+      <button class="is-btn" id="installBtn" type="button">Download</button>
       <button class="is-close" id="installClose" type="button" aria-label="Dismiss">&times;</button>
     </div>
 
@@ -275,6 +275,7 @@
           </div>
           <nav class="mk-footer-links" aria-label="Footer">
             <a href="shop.html">Shop</a>
+            <a href="/app">Get the app</a>
             <a href="track.html">Track an order</a>
             <a href="profile.html">My account</a>
             <a href="terms.html">Terms</a>
@@ -320,6 +321,7 @@
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
   <script src="/vendor/supabase-js-2.119.0.js"></script>
+  <script src="install-app.js"></script>
   <script src="auth.js"></script>
   <script src="offers.js"></script>
   <script src="script.js"></script>
@@ -640,23 +642,28 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch((e) => console.error('SW failed:', e)));
   }
-  let installEvent = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    if (localStorage.getItem('ekoyini_install_dismissed') === 'true') return;
-    installEvent = e;
-    document.getElementById('installStrip').classList.add('show');
-  });
+  // Shown on Android when the browser can install, and on iPhone (with steps).
+  // "×" hides it for 14 days, not forever. Never shown inside the installed app.
+  const installStrip = document.getElementById('installStrip');
+  function maybeShowInstall() {
+    const I = window.EkoyiniInstall;
+    if (!I) return;
+    const s = I.state();
+    let hiddenUntil = 0;
+    try { hiddenUntil = Number(localStorage.getItem('ekoyini_install_hidden_until')) || 0; } catch {}
+    const show = ['prompt', 'ios'].includes(s) && Date.now() > hiddenUntil;
+    installStrip.classList.toggle('show', show);
+  }
+  window.addEventListener('ekoyini:install-ready', maybeShowInstall);
+  window.addEventListener('ekoyini:installed', maybeShowInstall);
+  maybeShowInstall();
   document.getElementById('installBtn').onclick = async () => {
-    if (!installEvent) return;
-    installEvent.prompt();
-    await installEvent.userChoice;
-    installEvent = null;
-    document.getElementById('installStrip').classList.remove('show');
+    const r = await window.EkoyiniInstall.install();
+    if (r === 'accepted') installStrip.classList.remove('show');
   };
   document.getElementById('installClose').onclick = () => {
-    localStorage.setItem('ekoyini_install_dismissed', 'true');
-    document.getElementById('installStrip').classList.remove('show');
+    try { localStorage.setItem('ekoyini_install_hidden_until', String(Date.now() + 14 * 86400000)); } catch {}
+    installStrip.classList.remove('show');
   };
 
   // ── FIRST-RUN FLOW: onboarding, then age gate ──

@@ -1,14 +1,28 @@
 {
-  "name": "Ekoyini — Alcohol Delivery",
+  "id": "/index.html",
+  "name": "Ekoyini · Drinks Delivery",
   "short_name": "Ekoyini",
-  "description": "Drinks from your local tavern, delivered to your kasi.",
+  "description": "Cold drinks from your local tavern, delivered to your gate across Nelson Mandela Bay. 18+ only.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#faf6ee",
   "theme_color": "#faf6ee",
+  "lang": "en-ZA",
+  "categories": ["food", "shopping", "lifestyle"],
   "icons": [
-    { "src": "/images/brand/favicon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/images/brand/ekoyini-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/images/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/brand/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/brand/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/images/app/screenshot-home.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Home: deals, categories and your usual drinks" },
+    { "src": "/images/app/screenshot-shop.jpg", "sizes": "1080x1920", "type": "image/jpeg", "form_factor": "narrow", "label": "Shop: beer, ciders, spirits, mixers and ice" }
+  ],
+  "shortcuts": [
+    { "name": "Shop drinks", "short_name": "Shop", "url": "/shop.html", "icons": [{ "src": "/images/brand/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Track my order", "short_name": "Track", "url": "/track.html", "icons": [{ "src": "/images/brand/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "My cart", "short_name": "Cart", "url": "/cart.html", "icons": [{ "src": "/images/brand/app-icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -126,6 +126,8 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static("public"));
+// Short download link for the app (founder, 30 Nov 2026): www.ekoyini.co.za/app
+app.get(["/app", "/download"], (req, res) => res.sendFile("app.html", { root: "public" }));
 app.use("/admin", express.static("admin"));
 // The verify callback stashes the raw bytes alongside normal JSON parsing —
 // needed for the Yoco webhook route, which must HMAC-verify against the

@@ -4,6 +4,14 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 30 Nov 2026: download the app: www.ekoyini.co.za/app (founder)
+- **New download page `www.ekoyini.co.za/app`** (also `/download`; `public/app.html`, route in `server.js`): app icon, a big **Download the app** button, two app screenshots, why the app, install steps for Android and iPhone, and a link preview card for sharing.
+- **`public/install-app.js`** (shared): on Android/Chrome the button opens the browser's own install prompt (Ekoyini lands with the other apps, opens full screen); on iPhone it shows the 3 Safari steps (Share, Add to Home Screen, Add); inside WhatsApp/Facebook/TikTok's built-in browser it explains "Open in Chrome / Safari first". Hidden when already installed.
+- **Home banner** now also shows on iPhone, says "Download", the button text is visible (it was black on black), and "×" hides it for 14 days instead of forever. Footer link "Get the app".
+- **Proper app icons** (`public/images/brand/app-icon-192.png`, `-512.png`, `-maskable-512.png`, `apple-touch-icon.png`): solid cream background (iPhone showed the see-through logo on black), real sizes (the manifest said 512x512 for a 180x255 file). `public/manifest.json` rewritten: id, name, description, maskable icon, screenshots (`public/images/app/`), shortcuts (Shop, Track, Cart). Chrome reports no installability problems.
+- `/app` added to the sitemap; service worker cache `ekoyini-shell-v57`. Test `test/install-app.test.js`.
+- Google Play listing: still needs the Google Play developer account (organisation, D-U-N-S number, US$25 once).
+
 ### 24 Nov 2026: link previews: sharing the link shows a picture card (founder)
 - Sharing www.ekoyini.co.za (or the shop link) on WhatsApp, Facebook or X now shows a large preview: the founder's "Cold drinks to your gate" design (logo, bottles, www.ekoyini.co.za, 18+), the title "Ekoyini · Cold drinks to your gate" and a short description. Image `public/images/brand/ekoyini-share.jpg` (1200 x 630, about 100 KB); Open Graph + `twitter:card=summary_large_image` on `index.html` and `shop.html`; the home page's business card for Google uses the same picture. Test `test/share-preview.test.js`. Service worker cache `ekoyini-shell-v56`.
 
