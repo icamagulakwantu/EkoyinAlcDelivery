@@ -70,7 +70,7 @@ const EX = (() => {
 
 // ── Dispatcher pay proposal ────────────────────────────────────────────────
 const PAY = {
-  hourly: 32, shiftHours: 8, perOrder: 5, // founder, 24 Nov 2026: R32 an hour for now
+  hourly: 32, shiftHours: 8, // founder, 24 Nov 2026: R32 an hour for now; 30 Nov 2026: no order bonus while Ekoyini is new
   shift() { return this.hourly * this.shiftHours; },
 };
 if (PAY.hourly < RULES.nmw) throw new Error('dispatcher hourly rate is below the national minimum wage');
@@ -189,17 +189,18 @@ ${cover('For the Ekoyini team · ' + VERSION, 'How Ekoyini works, and the team w
 
 <h3>Proposed pay</h3>
 <table><tr><th>Part</th><th class="n">Amount</th><th>Why</th></tr>
-  <tr><td>Hourly rate</td><td class="n">${R(PAY.hourly)} an hour</td><td>Above the minimum wage (${R(RULES.nmw, 2)}); the order bonus adds more on busy shifts</td></tr>
+  <tr><td>Hourly rate</td><td class="n">${R(PAY.hourly)} an hour</td><td>Above the minimum wage (${R(RULES.nmw, 2)})</td></tr>
   <tr><td>Shift (${PAY.shiftHours} hours)</td><td class="n">${R(PAY.shift())}</td><td>Paid whether it is busy or quiet</td></tr>
-  <tr><td>Order bonus</td><td class="n">${R(PAY.perOrder)} per order</td><td>For every order dispatched in the shift that is <b>delivered</b> (not cancelled)</td></tr></table>
+</table>
+<p class="note">No per-order bonus while Ekoyini is new. A bonus can be added later, once shifts are regularly busy, by a signed change to the Dispatcher Agreement.</p>
 <p>A shift pays for itself after about <b>${breakEvenOrders} card orders</b> (${R(PAY.shift())} ÷ about ${R(EX.ekoyiniNet)} per order).</p>
 
 <h3>Growing in three stages</h3>
 <table><tr><th>Stage</th><th>Orders a day</th><th>Who dispatches</th><th class="n">Monthly cost (about)</th></tr>
-  <tr><td><b>1. Launch</b></td><td>under 15</td><td>The super admin on weekdays; one dispatcher Fri 16:00–24:00, Sat 16:00–24:00, Sun 12:00–20:00</td><td class="n">${R(PAY.shift() * 3 * 4.33)} + bonuses</td></tr>
-  <tr><td><b>2. Growing</b></td><td>15 to 40</td><td>A dispatcher every evening 16:00–24:00 (two people sharing the week)</td><td class="n">${R(PAY.shift() * 7 * 4.33)} + bonuses</td></tr>
+  <tr><td><b>1. Launch</b></td><td>under 15</td><td>The super admin on weekdays; one dispatcher Fri 16:00–24:00, Sat 16:00–24:00, Sun 12:00–20:00</td><td class="n">${R(PAY.shift() * 3 * 4.33)}</td></tr>
+  <tr><td><b>2. Growing</b></td><td>15 to 40</td><td>A dispatcher every evening 16:00–24:00 (two people sharing the week)</td><td class="n">${R(PAY.shift() * 7 * 4.33)}</td></tr>
   <tr><td><b>3. Busy</b></td><td>over 40</td><td>A full-time lead dispatcher (about R8 000 to R10 000 a month) plus weekend help</td><td class="n">from R10 000</td></tr></table>
-<p class="note">Monthly figures: shift pay × shifts × 4.33 weeks, before UIF (1%) and order bonuses. Move to the next stage only when the orders have been there for a full month.</p>
+<p class="note">Monthly figures: shift pay × shifts × 4.33 weeks, before UIF (1%). Move to the next stage only when the orders have been there for a full month.</p>
 
 <h3>What a dispatcher must have</h3>
 <ul><li>A smartphone with WhatsApp linked to the business number (064 004 5465) and data; a quiet place to work.</li><li>Grade 12 or similar, good reading and typing, calm on the phone in English and isiXhosa.</li><li>A clean record with money and customers. Signs the confidentiality part of the agreement (POPIA).</li></ul>
@@ -504,8 +505,8 @@ ${DRAFT}
 <p class="clause"><b>3.2</b> Shift changes are agreed at least 48 hours ahead, except in an emergency.</p>
 
 <h2>4. Pay</h2>
-<p class="clause"><b>4.1</b> <b>R${PAY.hourly} per hour</b> worked on the roster (never less than the national minimum wage, R${RULES.nmw} an hour from 1 March 2026), plus an <b>order bonus of R${PAY.perOrder}</b> for each order the Dispatcher handled during their shift that is delivered.</p>
-<p class="clause"><b>4.2</b> Paid by EFT every ______ (weekly / month-end), with a payslip showing hours, bonus and deductions.</p>
+<p class="clause"><b>4.1</b> <b>R${PAY.hourly} per hour</b> worked on the roster (never less than the national minimum wage, R${RULES.nmw} an hour from 1 March 2026). There is no per-order bonus.</p>
+<p class="clause"><b>4.2</b> Paid by EFT every ______ (weekly / month-end), with a payslip showing hours, pay and deductions.</p>
 <p class="clause"><b>4.3</b> Deductions: UIF (1%) and PAYE income tax if applicable. No other deductions without the Dispatcher's written consent.</p>
 
 <h2>5. Leave</h2>
