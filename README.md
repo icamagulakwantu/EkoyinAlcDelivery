@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 3 Dec 2026 (later): tavern sign-out only switches off that phone (founder)
+- Staff at a tavern share one sign-in (several taverns of one owner can share the owner's number, each with its own PIN). Before, tapping **Sign out** on one phone switched off order alerts on every phone of that tavern. Now `POST /api/tavern/logout` only removes the alert address the page sends (`routes/tavern-portal.js`); `public/tavern.html` sends this phone's address, unsubscribes it and forgets the alert choice. Admin PIN reset and pause still switch off every phone. Test in `test/tavern-portal.test.js`. Service worker cache `ekoyini-shell-v59`.
+
 ### 3 Dec 2026: A4 QR posters for the hangout spots (founder)
 - `marketing/posters/build.js` builds `ekoyini-a4-posters.pdf`: one A4 page per listed spot in `public/venues.json` (Lifa and Mafa, KwaMagxaki Butchery, Patzar Butchery) + one general page. Cheap to print (white paper, works in black and white). Each QR opens the spot's tracking link (`/go/poster-<spot>`, general `/go/poster`), checked live. Tells customers to tap the spot at checkout ("Chilling at a spot?") and that cash on delivery is welcome there. 18+ and "Drink responsibly" on every page.
 

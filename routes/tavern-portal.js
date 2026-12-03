@@ -76,9 +76,15 @@ module.exports = function mountTavernPortal(app, { prisma, requireAdmin, writeLi
     }
   });
 
+  // Signing out stops alerts on THIS phone only (founder, 3 Dec 2026): staff on
+  // other shifts share the tavern's sign-in and their phones must keep ringing.
+  // The page sends its own alert address; without one, no phone is switched off.
   app.post("/api/tavern/logout", requireTavern, async (req, res) => {
     await prisma.tavernAccess.update({ where: { id: req.access.id }, data: { sessionHash: null, sessionExpiresAt: null } }).catch(() => {});
-    await prisma.pushSubscription.deleteMany({ where: { adminEmail: pinOwner(req.tavern) } }).catch(() => {});
+    const endpoint = req.body && req.body.endpoint;
+    if (typeof endpoint === "string" && endpoint) {
+      await prisma.pushSubscription.deleteMany({ where: { endpoint, adminEmail: pinOwner(req.tavern) } }).catch(() => {});
+    }
     res.json({ ok: true });
   });
 

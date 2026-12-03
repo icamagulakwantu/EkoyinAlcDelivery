@@ -298,8 +298,11 @@ test('alerts: a phone is saved for this tavern only; admin phones are refused', 
     assert.equal(db.pushes[0].adminEmail, 'tavern:t1');
     db.pushes.push({ id: 'adm', endpoint: 'https://fcm.googleapis.com/fcm/send/adminphone', adminEmail: 'boss@example.com' });
     assert.equal((await call('POST', '/api/tavern/push/subscribe', { ...sub, endpoint: 'https://fcm.googleapis.com/fcm/send/adminphone' }, token)).status, 409);
-    await call('POST', '/api/tavern/logout', null, token);
-    assert.ok(!db.pushes.some((p) => p.adminEmail === 'tavern:t1'), 'a signed-out phone stops buzzing');
+    // A second staff phone at the same tavern (shift handover).
+    assert.equal((await call('POST', '/api/tavern/push/subscribe', { ...sub, endpoint: 'https://fcm.googleapis.com/fcm/send/shift2' }, token)).status, 200);
+    await call('POST', '/api/tavern/logout', { endpoint: sub.endpoint }, token);
+    assert.ok(!db.pushes.some((p) => p.endpoint === sub.endpoint), 'the phone that signed out stops buzzing');
+    assert.ok(db.pushes.some((p) => p.adminEmail === 'tavern:t1' && p.endpoint.endsWith('/shift2')), 'the other shift phone keeps its alerts');
   } finally { close(); }
 });
 

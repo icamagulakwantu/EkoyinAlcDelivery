@@ -174,7 +174,18 @@
       token = r.body.token; localStorage.setItem(KEY, token); $('pin').value = '';
       start();
     });
-    $('outBtn').addEventListener('click', async () => { await api('/api/tavern/logout', { method: 'POST' }); signOutLocal(); });
+    // Sign out switches off alerts on this phone only; other staff phones keep ringing.
+    $('outBtn').addEventListener('click', async () => {
+      let endpoint = null;
+      try {
+        const reg = 'serviceWorker' in navigator ? await window.EkoyiniPushChannel.current('tavern') : null;
+        const sub = reg && await reg.pushManager.getSubscription();
+        if (sub) { endpoint = sub.endpoint; await sub.unsubscribe().catch(() => {}); }
+      } catch (_) {}
+      localStorage.removeItem('ekoyini_tavern_alerts');
+      await api('/api/tavern/logout', { method: 'POST', body: JSON.stringify(endpoint ? { endpoint } : {}) });
+      signOutLocal();
+    });
 
     document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
     function setTab(name) {
