@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 3 Dec 2026 (evening): A1 posters in bright lime (founder)
+- `marketing/posters/build-a1.js` builds `ekoyini-a1-posters.pdf` (594 x 841 mm): Lifa and Mafa, KwaMagxaki Butchery, Patzar Butchery and a general page, same tracking QR links as the A4 posters. Electric lime background, dark ink text, brand orange accents ("Cash welcome here" sticker at the cash spots), drawn bottle, can, ice and bubbles. All vector, so it prints sharp at A1: the logo was traced to `marketing/brand/ekoyini-logo-traced.svg`. Every QR was decoded from the previews to check it opens the right link. Phone previews in `marketing/posters/a1-previews/`. 18+ and "Drink responsibly" on every page.
+
 ### 3 Dec 2026 (later): tavern sign-out only switches off that phone (founder)
 - Staff at a tavern share one sign-in (several taverns of one owner can share the owner's number, each with its own PIN). Before, tapping **Sign out** on one phone switched off order alerts on every phone of that tavern. Now `POST /api/tavern/logout` only removes the alert address the page sends (`routes/tavern-portal.js`); `public/tavern.html` sends this phone's address, unsubscribes it and forgets the alert choice. Admin PIN reset and pause still switch off every phone. Test in `test/tavern-portal.test.js`. Service worker cache `ekoyini-shell-v59`.
 
