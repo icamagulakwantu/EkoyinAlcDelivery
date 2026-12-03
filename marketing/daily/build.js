@@ -88,7 +88,9 @@ const THEMES = {
   cream: { bg: `radial-gradient(ellipse 80% 55% at 50% 45%, #fffdf8 0%, ${CREAM} 60%, #f1e9d5 100%)`, text: INK, mark: LIME, pill: GREEN, pillText: '#fff', cta: GREEN, ctaText: '#fff' },
 };
 
-const SIZES = { story: { w: 1080, h: 1920, top: 170, bottom: 230, h1: 118, sub: 46, art: 470, gap: 60 }, feed: { w: 1080, h: 1350, top: 60, bottom: 70, h1: 96, sub: 40, art: 330, gap: 34 } };
+const SIZES = { story: { w: 1080, h: 1920, top: 170, bottom: 230, h1: 118, sub: 46, art: 470, gap: 60 }, feed: { w: 1080, h: 1350, top: 60, bottom: 70, h1: 96, sub: 40, art: 330, gap: 34 },
+  // Instagram's default square crop (3 Dec 2026): nothing gets cut off.
+  square: { w: 1080, h: 1080, top: 40, bottom: 44, h1: 78, sub: 32, art: 220, gap: 16 } };
 
 function cardHtml(c, size) {
   const t = THEMES[c.theme]; const s = SIZES[size];
@@ -99,8 +101,8 @@ function cardHtml(c, size) {
 html, body { width: ${s.w}px; height: ${s.h}px; overflow: hidden; }
 body { font-family: 'Space Grotesk', sans-serif; color: ${t.text}; background: ${t.bg}; display: flex; flex-direction: column; align-items: center; text-align: center; padding: ${s.top}px 70px ${s.bottom}px; position: relative; }
 .bub { position: absolute; border-radius: 50%; border: 5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); }
-.logo { background: #fff; border-radius: 50px; padding: 18px 40px; box-shadow: 0 12px 0 ${INK}; }
-.logo svg { width: ${size === 'story' ? 300 : 250}px; height: auto; display: block; }
+.logo { background: #fff; border-radius: 50px; padding: ${size === 'square' ? '12px 30px' : '18px 40px'}; box-shadow: 0 ${size === 'square' ? 8 : 12}px 0 ${INK}; }
+.logo svg { width: ${size === 'story' ? 300 : size === 'feed' ? 250 : 200}px; height: auto; display: block; }
 .kicker { margin-top: ${size === 'story' ? 46 : 28}px; background: ${t.pill}; color: ${t.pillText}; font-weight: 700; font-size: ${size === 'story' ? 34 : 30}px; letter-spacing: .14em; text-transform: uppercase; padding: 12px 30px; border-radius: 999px; }
 h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: ${s.h1}px; line-height: 1; letter-spacing: -.025em; margin-top: ${size === 'story' ? 34 : 22}px; }
 .mark { position: relative; display: inline-block; z-index: 0; isolation: isolate; }
@@ -128,7 +130,7 @@ h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: ${s.h1}px; lin
 .d-digits span { width: ${s.art * 0.32}px; height: ${s.art * 0.4}px; border-radius: 26px; background: #fff; border: 5px solid ${GREEN}; display: grid; place-items: center; font-weight: 700; font-size: ${s.art * 0.24}px; color: ${INK}; }
 .d-phone { height: ${s.art * 1.1}px; aspect-ratio: 9 / 16; border-radius: 44px; background: ${INK}; padding: 12px; box-shadow: 0 30px 50px -30px rgba(0,0,0,.6); overflow: hidden; }
 .d-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; display: block; }
-.cta { background: ${t.cta}; color: ${t.ctaText}; border-radius: 999px; padding: 18px 44px; font-weight: 700; font-size: ${size === 'story' ? 44 : 38}px; box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+.cta { background: ${t.cta}; color: ${t.ctaText}; border-radius: 999px; padding: ${size === 'square' ? '12px 34px' : '18px 44px'}; font-weight: 700; font-size: ${size === 'story' ? 44 : size === 'feed' ? 38 : 32}px; box-shadow: 0 8px 0 rgba(0,0,0,.25); }
 .legal { margin-top: 18px; font-size: ${size === 'story' ? 26 : 23}px; opacity: .85; }
 </style></head><body>
 ${[[60, 260, 70], [940, 340, 90], [90, 1100, 50], [960, 1250, 60], [500, 60, 40]].map(([x, y, r]) => `<i class="bub" style="left:${x}px;top:${y * s.h / 1920}px;width:${r}px;height:${r}px"></i>`).join('')}

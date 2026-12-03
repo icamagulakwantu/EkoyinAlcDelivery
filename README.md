@@ -5,6 +5,7 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
 ### 3 Dec 2026 (late night): square "How it works" set for Instagram (founder)
+- The 14 daily post cards also come in `marketing/daily/square/` (1080x1080) for Instagram; the cards zip now has story, feed and square.
 - Instagram crops posts to a square by default, which cut off the bottom line of the 4:5 slides. `marketing/how-it-works/build.js` now also builds `square/` (1080x1080, tighter layout) so the whole slide, footer included, shows without adjusting. The cover keeps "5 steps" together.
 
 ### 3 Dec 2026 (night): orange posters, videos and a daily posting plan (founder)
