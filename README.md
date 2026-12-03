@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 3 Dec 2026 (launch): "Ekoyini is LIVE" festive poster (founder)
+- `marketing/live/build.js` builds `ekoyini-we-are-live-story.png` (WhatsApp Status) and `-square.png` (Instagram/Facebook): orange, "Your kasi alcohol delivery app" (founder's line; "kasi" as the everyday word, never "Kasi Delivery" as a name, no unprovable "first"), don't lose your parking spot at Lifa and Mafa, don't sweat in long queues at the shopping centre, leave the car parked / never drink and drive, every fee shown before you pay (no "better prices" claim), cash welcome at Lifa and Mafa, 18+ line.
+
 ### 3 Dec 2026 (late night): square "How it works" set for Instagram (founder)
 - The 14 daily post cards also come in `marketing/daily/square/` (1080x1080) for Instagram; the cards zip now has story, feed and square.
 - Instagram crops posts to a square by default, which cut off the bottom line of the 4:5 slides. `marketing/how-it-works/build.js` now also builds `square/` (1080x1080, tighter layout) so the whole slide, footer included, shows without adjusting. The cover keeps "5 steps" together.
