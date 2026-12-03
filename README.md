@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 3 Dec 2026 (late night): square "How it works" set for Instagram (founder)
+- Instagram crops posts to a square by default, which cut off the bottom line of the 4:5 slides. `marketing/how-it-works/build.js` now also builds `square/` (1080x1080, tighter layout) so the whole slide, footer included, shows without adjusting. The cover keeps "5 steps" together.
+
 ### 3 Dec 2026 (night): orange posters, videos and a daily posting plan (founder)
 - **Orange A1 batch**: `node marketing/posters/build-a1.js orange` builds `ekoyini-a1-posters-orange.pdf` (+ `a1-previews-orange/`). Headline "No long queues. Keep your spot." (general: "Skip the queue. Stay at home."), chips "Don’t lose your parking spot", "No driving around", "Never drink and drive"; lime "Cash welcome here" sticker. The founder's roadblock idea is used in its responsible form ("Leave the car parked", "Never drink and drive"): alcohol ads may not link drinking with driving or dodging police. All 8 A1 QR codes decoded and checked.
 - **Videos** (`marketing/videos/build.js`, 15 s, 1080x1920, H.264, no sound): `ekoyini-no-long-queues.mp4`, `ekoyini-keep-your-parking-spot.mp4`, `ekoyini-leave-the-car-parked.mp4`. Drawn scenes (queue, parked car, braai, phone with the shop screen), end card with logo, ekoyini.co.za and the 18+ line.

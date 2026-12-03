@@ -74,7 +74,7 @@ html, body { width: var(--w); height: var(--h); background: ${C.cream}; color: $
 .kicker::before { content: ''; width: 34px; height: 5px; border-radius: 3px; background: ${C.orange}; }
 .logo { height: 132px; }
 h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: var(--h1); line-height: 1.04; letter-spacing: -.02em; margin-top: 28px; }
-h1 em { font-style: normal; color: ${C.green}; }
+h1 em { font-style: normal; color: ${C.green}; white-space: nowrap; }
 .lead { font-size: 42px; line-height: 1.38; color: ${C.muted}; margin-top: 30px; max-width: 860px; }
 .middle { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--gap); padding: 24px 0; }
 .card { background: #fff; border: 2px solid ${C.line}; border-radius: 44px; padding: 54px 56px 58px; box-shadow: 0 30px 60px -38px rgba(23,20,14,.45); }
@@ -135,6 +135,36 @@ body.feed .v-pin { gap: 18px; }
 body.feed .v-pin p, body.feed .v-pay p { font-size: 28px; }
 body.feed .legal { font-size: 22px; margin-top: 6px; }
 body.feed .site { font-size: 34px; }
+/* square posts (1080x1080): tighter still */
+body.square .kicker { margin-top: 18px; font-size: 24px; }
+body.square .logo { height: 84px; }
+body.square h1 { margin-top: 4px; }
+body.square .card { padding: 26px 40px 30px; border-radius: 30px; }
+body.square .step-no { font-size: 20px; }
+body.square .icon { width: 66px; height: 66px; border-radius: 18px; margin: 10px 0 12px; }
+body.square .icon svg { width: 38px; height: 38px; }
+body.square .card h2 { font-size: 46px; }
+body.square .card .body { font-size: 30px; margin-top: 8px; }
+body.square .v-app { flex-direction: row; justify-content: center; gap: 24px; }
+body.square .v-app img { width: 104px; height: 104px; border-radius: 26px; }
+body.square .v-app .chips { flex-direction: row; gap: 8px; }
+body.square .chips span { font-size: 24px; padding: 8px 18px; }
+body.square .v-pay { gap: 14px; }
+body.square .v-pay p { font-size: 24px; }
+body.square .v-pay svg { width: 28px; height: 28px; }
+body.square .v-track { padding: 14px 28px; gap: 6px; border-radius: 26px; }
+body.square .t-row { font-size: 25px; gap: 14px; }
+body.square .t-row svg, body.square .t-row i { width: 34px; height: 34px; }
+body.square .t-row.done svg { padding: 5px; }
+body.square .seal { font-size: 21px; padding-top: 8px; }
+body.square .digits span { width: 84px; height: 96px; font-size: 52px; border-radius: 20px; }
+body.square .digits { gap: 14px; }
+body.square .v-pin { gap: 10px; }
+body.square .v-pin p { font-size: 24px; }
+body.square .dots i { width: 14px; height: 14px; } body.square .dots i.on { width: 40px; }
+body.square .site { font-size: 30px; }
+body.square .legal { font-size: 19px; margin-top: 4px; }
+body.square .phone { border-radius: 44px; padding: 10px; } body.square .phone img { border-radius: 34px; }
 /* cover */
 .phone-wrap { position: relative; display: flex; justify-content: center; align-items: flex-end; }
 .phone { width: var(--phone); border-radius: 64px; background: ${C.ink}; padding: 16px; box-shadow: 0 50px 80px -46px rgba(23,20,14,.75); }
@@ -149,6 +179,8 @@ body.feed .site { font-size: 34px; }
 const SIZES = {
   story: { w: 1080, h: 1920, top: 150, bottom: 170, h1: '112px', h2: '62px', gap: '56px', shelf: '330px', phone: '470px', side: '420px' },
   feed: { w: 1080, h: 1350, top: 56, bottom: 60, h1: '88px', h2: '56px', gap: '34px', shelf: '230px', phone: '400px', side: '340px' },
+  // Instagram's default square crop (founder, 3 Dec 2026): nothing gets cut off, no adjusting needed.
+  square: { w: 1080, h: 1080, top: 40, bottom: 40, h1: '66px', h2: '46px', gap: '20px', shelf: '150px', phone: '300px', side: '250px' },
 };
 
 function page(size, inner) {
@@ -161,7 +193,7 @@ const foot = () => `<div class="foot"><div class="site">${SITE}</div><div class=
 const dots = (n) => `<div class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</div>`;
 
 function cover(size) {
-  const feed = size === 'feed';
+  const feed = size !== 'story';
   return page(size, `<div class="slide">${head()}
     <h1>Cold drinks to your gate in <em>5 steps</em>.</h1>
     ${feed ? '' : '<p class="lead">Order on your phone. A local tavern packs it. A local driver brings it.</p>'}
