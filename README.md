@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 3 Dec 2026: A4 QR posters for the hangout spots (founder)
+- `marketing/posters/build.js` builds `ekoyini-a4-posters.pdf`: one A4 page per listed spot in `public/venues.json` (Lifa and Mafa, KwaMagxaki Butchery, Patzar Butchery) + one general page. Cheap to print (white paper, works in black and white). Each QR opens the spot's tracking link (`/go/poster-<spot>`, general `/go/poster`), checked live. Tells customers to tap the spot at checkout ("Chilling at a spot?") and that cash on delivery is welcome there. 18+ and "Drink responsibly" on every page.
+
 ### 1 Dec 2026: social media profile images (founder)
 - `marketing/social/build.js`: `ekoyini-profile-picture.png` (720x720, logo safe inside the round crop; Facebook, Instagram, TikTok) and `ekoyini-facebook-cover.png` (1640x924; phones show it whole, computers show the middle band, where all the text sits). Same brand fonts and colours as the how-it-works series; 18+ line on the cover.
 
