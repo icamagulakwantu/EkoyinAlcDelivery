@@ -4,6 +4,11 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 3 Dec 2026 (night): orange posters, videos and a daily posting plan (founder)
+- **Orange A1 batch**: `node marketing/posters/build-a1.js orange` builds `ekoyini-a1-posters-orange.pdf` (+ `a1-previews-orange/`). Headline "No long queues. Keep your spot." (general: "Skip the queue. Stay at home."), chips "Don’t lose your parking spot", "No driving around", "Never drink and drive"; lime "Cash welcome here" sticker. The founder's roadblock idea is used in its responsible form ("Leave the car parked", "Never drink and drive"): alcohol ads may not link drinking with driving or dodging police. All 8 A1 QR codes decoded and checked.
+- **Videos** (`marketing/videos/build.js`, 15 s, 1080x1920, H.264, no sound): `ekoyini-no-long-queues.mp4`, `ekoyini-keep-your-parking-spot.mp4`, `ekoyini-leave-the-car-parked.mp4`. Drawn scenes (queue, parked car, braai, phone with the shop screen), end card with logo, ekoyini.co.za and the 18+ line.
+- **Daily posts** (`marketing/daily/build.js`): 14 catchy cards in story (1080x1920) and feed (1080x1350) sizes, zipped in `ekoyini-daily-posts-cards.zip`, and `ekoyini-daily-posts-plan.pdf`: weekly rhythm, a day-by-day calendar 7 Dec 2026 to 3 Jan 2027 with captions to paste, video captions, a catchy-lines bank, hashtags, do/don't rules and the Sunday/public holiday trading-hours note.
+
 ### 3 Dec 2026 (evening): A1 posters in bright lime (founder)
 - `marketing/posters/build-a1.js` builds `ekoyini-a1-posters.pdf` (594 x 841 mm): Lifa and Mafa, KwaMagxaki Butchery, Patzar Butchery and a general page, same tracking QR links as the A4 posters. Electric lime background, dark ink text, brand orange accents ("Cash welcome here" sticker at the cash spots), drawn bottle, can, ice and bubbles. All vector, so it prints sharp at A1: the logo was traced to `marketing/brand/ekoyini-logo-traced.svg`. Every QR was decoded from the previews to check it opens the right link. Phone previews in `marketing/posters/a1-previews/`. 18+ and "Drink responsibly" on every page.
 
