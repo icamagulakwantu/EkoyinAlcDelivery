@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 4 Dec 2026: Safety Seal stickers to print (founder)
+- The R10 Safety Seal is already offered at checkout but no seals were ordered yet. `marketing/seals/build.js` builds `ekoyini-safety-seal-stickers-A4.pdf`: page 1 = 24 round 40 mm seals for the bag closure, page 2 = 26 strips (85 x 18 mm) over a spirit bottle's cap and down the neck. "Do not accept if broken", a line for the order code, 18+. Print at 100% on sticker paper, ideally destructible "eggshell" vinyl that breaks when peeled.
+
 ### 3 Dec 2026 (launch): "Ekoyini is LIVE" festive poster (founder)
 - `marketing/live/build.js` builds `ekoyini-we-are-live-story.png` (WhatsApp Status) and `-square.png` (Instagram/Facebook): orange, "Your kasi alcohol delivery app" (founder's line; "kasi" as the everyday word, never "Kasi Delivery" as a name, no unprovable "first"), don't lose your parking spot at Lifa and Mafa, don't sweat in long queues at the shopping centre, leave the car parked / never drink and drive, every fee shown before you pay (no "better prices" claim), cash welcome at Lifa and Mafa, 18+ line.
 
