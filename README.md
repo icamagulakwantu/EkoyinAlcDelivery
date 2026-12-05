@@ -4,6 +4,9 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 5 Dec 2026 (later): orange A1 + A3 posters and A5 flyer, artistic set (founder)
+- `marketing/posters/build-art.js` builds `marketing/posters/art/`: `ekoyini-A1-posters-orange.pdf` and `ekoyini-A3-posters-orange.pdf` (Lifa and Mafa, KwaMagxaki Butchery, Patzar Butchery, general) and `ekoyini-A5-flyer-orange.pdf` (front + back, double-sided). Sunburst rays, halftone dots, Anton signwriter headline "No long queues. Keep your spot." (general: "We bring it."), Permanent Marker notes, a taped QR ticket with "SCAN ME!", drawn tavern -> driver -> you route, Cash welcome / Free app starburst, 18+ sticker, zig-zag footer with the link and "Never drink and drive". All vector; every QR decoded from the previews (posters: /go/poster-<spot> and /go/poster; flyer: /go/flyer). Fonts Anton and Permanent Marker added to `marketing/fonts/` (OFL).
+
 ### 5 Dec 2026: bright orange first-run screens, current wording (founder)
 - The 3 welcome slides and the 18+ age gate a new customer sees first were near-black; they are now the bright Ekoyini orange with near-black text (still high contrast in sunlight), white icon tiles and the logo (`public/home.css`, `public/index.html`).
 - The slides said "Ride-Along Delivery ... e-hailing drivers" (no longer true) and pushed the Cooler Box discount. New slides: "Cold drinks to your gate", "No long queues. Keep your spot.", "Safe, sealed, 18+ only". The checkout trust note no longer says drivers are Uber/Bolt partners: it now says Ekoyini driver, name and car on the tracking page, ID check, delivery PIN (`public/checkout.html`).
