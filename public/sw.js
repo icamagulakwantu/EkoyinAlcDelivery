@@ -2,7 +2,7 @@
 // app shell loading on flaky township data. Deliberately NEVER caches
 // API, order, admin or webhook requests: prices, stock and order status
 // must always be live.
-const CACHE = 'ekoyini-shell-v59';
+const CACHE = 'ekoyini-shell-v60';
 const SHELL = ['/driver.html', '/tavern.html', '/index.html', '/shop.html', '/cart.html', '/track.html', '/profile.html', '/style.css', '/premium.css', '/home.css', '/home-app.css', '/app.css', '/script.js', '/auth.js', '/pricing.js', '/contact-links.js', '/receipt.js', '/order-updates.js', '/eft-box.js', '/shelf-order.js', '/install-app.js', '/push-channel.js', '/app.html', '/vendor/supabase-js-2.119.0.js', '/images/brand/ekoyini-icon.png'];
 
 // The site-wide worker (scope /) pre-downloads the shell. The portal alert

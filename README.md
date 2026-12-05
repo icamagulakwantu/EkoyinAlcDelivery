@@ -4,6 +4,11 @@ A **mobile-first, ride-along delivery app** for alcohol, tobacco, and beverages 
 
 ## Changelog — 6 November 2026 (Receipt calibration & Care fee)
 
+### 5 Dec 2026: bright orange first-run screens, current wording (founder)
+- The 3 welcome slides and the 18+ age gate a new customer sees first were near-black; they are now the bright Ekoyini orange with near-black text (still high contrast in sunlight), white icon tiles and the logo (`public/home.css`, `public/index.html`).
+- The slides said "Ride-Along Delivery ... e-hailing drivers" (no longer true) and pushed the Cooler Box discount. New slides: "Cold drinks to your gate", "No long queues. Keep your spot.", "Safe, sealed, 18+ only". The checkout trust note no longer says drivers are Uber/Bolt partners: it now says Ekoyini driver, name and car on the tracking page, ID check, delivery PIN (`public/checkout.html`).
+- Service worker cache `ekoyini-shell-v60`.
+
 ### 4 Dec 2026: Safety Seal stickers to print (founder)
 - The R10 Safety Seal is already offered at checkout but no seals were ordered yet. `marketing/seals/build.js` builds `ekoyini-safety-seal-stickers-A4.pdf`: page 1 = 24 round 40 mm seals for the bag closure, page 2 = 26 strips (85 x 18 mm) over a spirit bottle's cap and down the neck. "Do not accept if broken", a line for the order code, 18+. Print at 100% on sticker paper, ideally destructible "eggshell" vinyl that breaks when peeled.
 

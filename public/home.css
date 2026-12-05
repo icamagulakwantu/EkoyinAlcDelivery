@@ -457,46 +457,49 @@
 .mk-footer-links a:hover { color: var(--accent); }
 .mk-footer-legal { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); line-height: 1.6; }
 
-/* ── AGE GATE ── Kept deliberately max-contrast (near-black / white /
-   one accent): the one screen where sunlight legibility beats styling. */
+/* ── AGE GATE ── Bright Ekoyini orange with near-black text (founder, 5 Dec
+   2026): still high contrast for sunlight, and matches the welcome slides. */
 .age-gate {
   position: fixed; inset: 0; z-index: 9999;
-  background: #0f0c09;
+  background: radial-gradient(ellipse 90% 60% at 50% 40%, #ff9a4d 0%, #ff6a1a 60%, #e84f00 100%);
+  color: #10190d;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 32px 24px; text-align: center;
 }
 .age-gate.hidden { display: none; }
-.age-gate .ag-numeral { font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: 1; color: #e6c47c; margin-bottom: 12px; letter-spacing: -0.04em; }
-.age-gate .ag-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 12px; max-width: 340px; letter-spacing: -0.01em; }
-.age-gate p { font-size: 15px; color: #d8d0c2; max-width: 330px; line-height: 1.6; margin-bottom: 32px; }
+.age-gate .ag-numeral { font-family: var(--font-display); font-weight: 700; font-size: 104px; line-height: 1; color: #10190d; margin-bottom: 12px; letter-spacing: -0.04em; text-shadow: 0 6px 0 rgba(255,255,255,.35); }
+.age-gate .ag-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #10190d; margin-bottom: 12px; max-width: 340px; letter-spacing: -0.01em; }
+.age-gate p { font-size: 15px; color: #2a1d10; max-width: 330px; line-height: 1.6; margin-bottom: 32px; }
 .age-gate .ag-actions { width: 100%; max-width: 330px; display: flex; flex-direction: column; gap: 12px; }
-.age-gate .ag-yes { background: #cc3700; color: #fff; border: none; min-height: 56px; border-radius: 999px; font-size: 16px; font-weight: 700; }
-.age-gate .ag-yes:active { background: #a82e00; }
-.age-gate .ag-no { background: transparent; color: #cfc6b6; border: 1.5px solid #4a4036; min-height: 50px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-.age-gate .ag-legal { margin-top: 22px; font-size: 11px; color: #9a9084; max-width: 300px; line-height: 1.55; }
+.age-gate .ag-yes { background: #10190d; color: #fff; border: none; min-height: 56px; border-radius: 999px; font-size: 16px; font-weight: 700; box-shadow: 0 6px 0 rgba(16,25,13,.25); }
+.age-gate .ag-yes:active { background: #000; }
+.age-gate .ag-no { background: rgba(255,255,255,.25); color: #10190d; border: 1.5px solid #10190d; min-height: 50px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.age-gate .ag-legal { margin-top: 22px; font-size: 11px; color: #3a2a18; max-width: 300px; line-height: 1.55; }
 .age-gate .ag-blocked { display: none; }
 .age-gate.blocked .ag-numeral, .age-gate.blocked .ag-title, .age-gate.blocked p, .age-gate.blocked .ag-actions, .age-gate.blocked .ag-legal { display: none; }
-.age-gate.blocked .ag-blocked { display: block; font-size: 16px; color: #fff; max-width: 300px; line-height: 1.6; }
+.age-gate.blocked .ag-blocked { display: block; font-size: 16px; color: #10190d; font-weight: 600; max-width: 300px; line-height: 1.6; }
 
 /* ── ONBOARDING (first run, before the age gate) ── */
 .onboarding {
-  position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column;
-  background: radial-gradient(600px 420px at 85% 0%, rgba(201, 162, 74, 0.16), transparent 60%), #14100c;
+  position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; color: #10190d;
+  background: radial-gradient(ellipse 90% 60% at 50% 40%, #ff9a4d 0%, #ff6a1a 60%, #e84f00 100%);
 }
 .onboarding.hidden { display: none; }
-.ob-skip { align-self: flex-end; margin: 20px 20px 0; font-size: 13px; color: #cfc6b6; font-weight: 600; padding: 10px 12px; background: none; border: none; }
+.ob-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 0 20px; }
+.ob-logo { height: 40px; width: auto; background: #fff; border-radius: 999px; padding: 6px 14px; box-shadow: 0 5px 0 #10190d; }
+.ob-skip { font-size: 14px; color: #10190d; font-weight: 700; padding: 10px 12px; background: none; border: none; text-decoration: underline; text-underline-offset: 3px; }
 .ob-slides { flex: 1; position: relative; overflow: hidden; }
 .ob-slide { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 32px 0; }
 .ob-slide.active { display: flex; animation: mk-rise 0.4s var(--p-ease, ease) both; }
-.ob-icon { width: 96px; height: 96px; border-radius: 30px; border: 1.5px solid rgba(201, 162, 74, 0.6); color: #e6c47c; display: flex; align-items: center; justify-content: center; margin-bottom: 28px; }
-.ob-icon svg { width: 40px; height: 40px; }
-.ob-slide h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #f7f0e3; margin-bottom: 12px; max-width: 300px; letter-spacing: -0.015em; }
-.ob-slide p { font-size: 15px; color: #c2b59f; line-height: 1.6; max-width: 300px; }
+.ob-icon { width: 104px; height: 104px; border-radius: 32px; background: #fff; border: 3px solid #10190d; box-shadow: 0 8px 0 #10190d; color: #10190d; display: flex; align-items: center; justify-content: center; margin-bottom: 32px; }
+.ob-icon svg { width: 46px; height: 46px; }
+.ob-slide h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.1; font-weight: 700; color: #10190d; margin-bottom: 12px; max-width: 320px; letter-spacing: -0.015em; }
+.ob-slide p { font-size: 16px; color: #2a1d10; font-weight: 500; line-height: 1.55; max-width: 320px; }
 .ob-footer { padding: 24px 24px 36px; }
 .ob-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 20px; }
-.ob-dot { width: 7px; height: 7px; border-radius: 50%; background: #4a4036; transition: background 0.2s, width 0.2s; }
-.ob-dot.active { background: #cc3700; width: 22px; border-radius: 4px; }
-.onboarding .cta-btn { width: 100%; margin: 0; background: #cc3700; }
+.ob-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(16, 25, 13, 0.25); transition: background 0.2s, width 0.2s; }
+.ob-dot.active { background: #10190d; width: 24px; border-radius: 4px; }
+.onboarding .cta-btn { width: 100%; margin: 0; background: #10190d; color: #fff; box-shadow: 0 6px 0 rgba(16, 25, 13, 0.25); }
 
 /* Navbar logo is now a link home */
 .navbar .logo { color: inherit; text-decoration: none; }
