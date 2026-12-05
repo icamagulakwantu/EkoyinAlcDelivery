@@ -390,6 +390,15 @@ const FORMAT_PHOTO_MAP = {
   "[\"Coca-Cola Original Taste Less Sugar\",\"2L\"]": "/images/brands/coca-cola-original-less-sugar-2l.webp",
   "[\"Liqui Fruit Cranberry Cooler\",\"1L\"]": "/images/brands/liqui-fruit-cranberry-cooler-1l.webp",
   "[\"Red Bull Energy Drink\",\"Can (355ml)\"]": "/images/brands/red-bull-energy-drink-can-355ml.webp",
+  // Founder photos, 5 Dec 2026 (exact packs; 1L Valpre and 330ml Aquelle photos not used: wrong size)
+  "[\"Aquelle Sparkling Water\",\"1.5L\"]": "/images/brands/aquelle-sparkling-1-5l.webp",
+  "[\"Aquelle Still Water\",\"500ml\"]": "/images/brands/aquelle-still-500ml.webp",
+  "[\"Thirsti Sparkling Water\",\"500ml\"]": "/images/brands/thirsti-sparkling-500ml.webp",
+  "[\"Thirsti Still Water\",\"500ml\"]": "/images/brands/thirsti-still-500ml.webp",
+  "[\"Tsitsikamma Sparkling Water\",\"1.5L\"]": "/images/brands/tsitsikamma-sparkling-1-5l.webp",
+  "[\"Valpre Sparkling Water\",\"500ml\"]": "/images/brands/valpre-sparkling-500ml.webp",
+  "[\"Kopparberg Mixed Fruit\",\"Dumpy (330ml)\"]": "/images/brands/kopparberg-mixed-fruit-bottle.webp",
+  "[\"Red Bull Energy Drink\",\"Can (250ml)\"]": "/images/brands/red-bull-energy-drink-can-250ml.webp",
   "[\"Appletiser Sparkling Apple Juice\",\"1L\"]": "/images/brands/appletiser-sparkling-apple-juice-1l.webp",
   "[\"Amstel Lager\",\"Quart (660ml)\"]": "/images/brands/amstel-lager-quart-750ml.jpg",
   "[\"Carling Black Label\",\"Can (500ml)\"]": "/images/brands/carling-black-label-can.png",
@@ -438,10 +447,8 @@ const WRONG_PACK_PHOTOS = [
   ['Breezer Blueberry', 'Can (500ml)'],
   ['Bacardi Breezer Blueberry', 'Can (500ml)'],
   ['Bacardi Breezer Blueberry', 'Can (440ml)'],
-  ['Kopparberg Mixed Fruit', 'Dumpy (330ml)'],
   ['Kopparberg Raspberry', 'Can (440ml)'],
   ['Grenadine Syrup Cordial', '1 Litre Jug'],
-  ['Red Bull Energy Drink', 'Can (250ml)'], // the photo is the 355ml can; it now belongs to the 355ml row
 ];
 
 module.exports = { FORMAT_PHOTO_MAP, UNPRICED_PRODUCTS, WRONG_PACK_PHOTOS };
