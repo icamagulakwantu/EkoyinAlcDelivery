@@ -3,11 +3,13 @@
 // notes (Permanent Marker), a taped QR ticket, a drawn tavern -> driver -> you
 // route, stickers and drawn drinks. All vector, so it prints sharp at any size.
 //   node marketing/posters/build-art.js
-// Output (marketing/posters/art/):
-//   ekoyini-A1-posters-orange.pdf  4 pages: Lifa and Mafa, KwaMagxaki Butchery, Patzar Butchery, general
-//   ekoyini-A3-posters-orange.pdf  the same 4 at A3
-//   ekoyini-A5-flyer-orange.pdf    front + back (print double-sided)
-//   previews/*.jpg                 phone previews (not for printing)
+// Output (marketing/posters/art/), print run of 5 Dec 2026:
+//   ekoyini-A1-posters-orange.pdf    10 pages, print ONE of each: the 3 spots
+//                                    (Lifa and Mafa, KwaMagxaki Butchery, Patzar
+//                                    Butchery) + the 7 PLACES below
+//   ekoyini-A3-poster-orange-app.pdf 1 page, the general app poster (no place), print 10
+//   ekoyini-A5-flyer-orange.pdf      front + back (print double-sided)
+//   previews/*.jpg                   phone previews (not for printing)
 // Rules kept: 18+ line, "Drink responsibly", "Never drink and drive", no people
 // drinking, no price claims. QR codes open the tracking links (/go/...).
 const fs = require('fs');
@@ -24,6 +26,20 @@ const BASE = 'https://www.ekoyini.co.za';
 const INK = '#10190d', LIME = '#c6f432', CREAM = '#fff4e6', HOT = '#ff5a00';
 const LOGO = fs.readFileSync(path.join(ROOT, 'marketing', 'brand', 'ekoyini-logo-traced.svg'), 'utf8');
 const venues = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'venues.json'), 'utf8')).venues.filter((v) => v.listed !== false);
+// Taverns and other places with a poster (founder, 5 Dec 2026). `db` is the
+// name the link is made from (the tavern's name in the database, or
+// POSTER_PLACES in lib/link-sources.js), so the QR opens /go/poster-<slug>.
+// `show` is the name printed on the poster. Only say "partner" where the
+// tavern has signed.
+const PLACES = [
+  { show: 'KwaSiba', db: 'KwaSiba', signed: true },
+  { show: 'Mabaso', db: 'Mabaso' },
+  { show: 'Gqalane Tavern', db: "Oom Cola's Place (Gqalane Tavern)" },
+  { show: 'Maxobho Tavern', db: 'Maxobho Tavern' },
+  { show: 'Melisizwe Carwash', db: 'Melisizwe Carwash', carwash: true },
+  { show: 'One Way Bottle Store', db: 'One Way Bottle Store' },
+  { show: "Coke's Tavern", db: "Coke's Tavern" },
+];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ── Background art: sunburst rays + halftone corners (viewBox in A1 mm) ──
@@ -213,7 +229,16 @@ function spec(v) {
     : { code: 'poster', kicker: 'Drinks delivery · Nelson Mandela Bay', line1: 'No long queues.', line2: 'We bring it.', note: 'from your local tavern to your gate!', sticker: 'Free<br>app', endLabel: 'Delivered<br>to your gate', checkout: null };
 }
 
+// Tavern / car wash poster: nobody gets delivered TO these places, so the
+// message is "next time, order from home". No cash claim (cash spots only).
+function placeSpec(p) {
+  const base = { code: POSTER_PREFIX + slugify(p.db), kicker: `At ${p.show}`, line1: 'No long queues.', endLabel: 'Delivered<br>to your gate', checkout: null };
+  if (p.carwash) return { ...base, line2: 'We bring it.', note: 'ice-cold drinks, brought to your gate!', sticker: 'Track<br>your<br>driver' };
+  return { ...base, line2: 'Order from home.', note: 'next time, we bring it to your gate!', sticker: p.signed ? 'Partner<br>tavern' : 'Free<br>app' };
+}
+
 async function render(browser, html, pdfPath, w, h, previewName) {
+  // pdfPath null = previews only
   const tmp = path.join(OUT, '.tmp.html');
   fs.writeFileSync(tmp, html);
   const pxW = Math.round(w / 25.4 * 96), pxH = Math.round(h / 25.4 * 96);
@@ -226,8 +251,8 @@ async function render(browser, html, pdfPath, w, h, previewName) {
     const items = [...p.querySelectorAll('.content > *, .fb > *')].map((e) => e.getBoundingClientRect().bottom);
     return Math.max(0, ...items) > f.top + 1 ? i + 1 : 0;
   }).filter(Boolean));
-  if (bad.length) console.warn(`  ! ${path.basename(pdfPath)}: content runs into the footer on page(s) ${bad.join(', ')}`);
-  await pg.pdf({ path: pdfPath, width: `${w}mm`, height: `${h}mm`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  if (bad.length) console.warn(`  ! ${path.basename(pdfPath || previewName)}: content runs into the footer on page(s) ${bad.join(', ')}`);
+  if (pdfPath) await pg.pdf({ path: pdfPath, width: `${w}mm`, height: `${h}mm`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   if (previewName) {
     const count = await pg.evaluate(() => document.querySelectorAll('.page').length);
     for (let i = 0; i < count; i++) {
@@ -236,18 +261,22 @@ async function render(browser, html, pdfPath, w, h, previewName) {
   }
   await pg.close();
   fs.rmSync(tmp, { force: true });
-  console.log('built', path.relative(ROOT, pdfPath));
+  console.log('built', pdfPath ? path.relative(ROOT, pdfPath) : `previews/${previewName}-*.jpg`);
 }
 
 (async () => {
   fs.mkdirSync(path.join(OUT, 'previews'), { recursive: true });
-  const specs = [...venues.map(spec), spec(null)];
+  for (const f of fs.readdirSync(path.join(OUT, 'previews'))) fs.rmSync(path.join(OUT, 'previews', f));
+  const specs = [...venues.map(spec), ...PLACES.map(placeSpec)];
   const pages = [];
   for (const s of specs) pages.push(await poster(s));
+  const general = await poster(spec(null));
   const browser = await chromium.launch();
   const doc = (css, body) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${body}${FIT}</body></html>`;
   await render(browser, doc(posterCSS(1, 594, 841), pages.join('')), path.join(OUT, 'ekoyini-A1-posters-orange.pdf'), 594, 841, null);
-  await render(browser, doc(posterCSS(0.5, 297, 420), pages.join('')), path.join(OUT, 'ekoyini-A3-posters-orange.pdf'), 297, 420, 'A3');
+  await render(browser, doc(posterCSS(0.25, 148.5, 210.25), pages.join('')), null, 148.5, 210.25, 'A1');
+  await render(browser, doc(posterCSS(0.5, 297, 420), general), path.join(OUT, 'ekoyini-A3-poster-orange-app.pdf'), 297, 420, 'A3-app');
+  fs.writeFileSync(path.join(OUT, 'qr-codes.txt'), [...specs, spec(null), { code: 'flyer' }].map((s) => `${BASE}/go/${s.code}`).join('\n') + '\n');
   // A5 flyer: front = the general poster at A5 scale with the flyer link; back = how it works
   const front = await poster({ ...spec(null), code: 'flyer' });
   const k5 = 148 / 594;

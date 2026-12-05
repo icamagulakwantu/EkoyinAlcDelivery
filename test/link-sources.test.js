@@ -25,6 +25,21 @@ test('codes and place links', () => {
   for (const bad of ['', 'FB', 'fb;drop', '../x', 'a'.repeat(49), 'poster-unknown', null]) assert.equal(L.findLink(bad, all), null, String(bad));
 });
 
+test('extra poster places (not taverns or spots) have working links', () => {
+  const all = L.allLinks(taverns, venues);
+  for (const code of ['poster-maxobho-tavern', 'poster-melisizwe-carwash']) {
+    const link = L.findLink(code, all);
+    assert.ok(link, code);
+    assert.equal(link.landing, '/app');
+    assert.equal(link.signed, false, 'a poster place is not a partner');
+  }
+  // A tavern added later under the same name keeps one code, listed once.
+  const twice = L.allLinks([...taverns, { name: 'Maxobho Tavern', phone: '27720000000' }], venues);
+  assert.equal(twice.filter((l) => l.code === 'poster-maxobho-tavern').length, 1);
+  assert.equal(twice.find((l) => l.code === 'poster-maxobho-tavern').signed, true);
+  for (const p of L.POSTER_PLACES) assert.ok(L.isCode(L.POSTER_PREFIX + L.slugify(p.name)), p.name);
+});
+
 test('cookie: read, write, and the order source is format-checked', () => {
   assert.equal(L.readCookie('a=1; eko_src=flyer; b=2', 'eko_src'), 'flyer');
   assert.equal(L.readCookie('', 'eko_src'), null);
